@@ -1,0 +1,21 @@
+# Direct dependencies, at the versions the saved models were trained with.
+# scikit-learn, xgboost and transformers must match exactly for the saved models to load
+# (see PINS in notebooks/demo.ipynb).
+# For a CUDA build of torch/torchvision, install them from the PyTorch index first.
+
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.27.0
+tokenizers==0.23.3
+huggingface_hub==2.6.0
+pillow==13.0.0
+
+requests==2.34.2
+ipykernel==7.4.0
