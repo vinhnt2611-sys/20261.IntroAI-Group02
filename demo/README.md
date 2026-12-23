@@ -43,6 +43,8 @@ Khi triển khai trên [Hugging Face Docker Spaces](https://huggingface.co/docs/
 
 Mã trong `demo/browser/` đóng gói cùng checkpoint cho [Hugging Face Static Spaces](https://huggingface.co/docs/hub/spaces-sdks-static). ONNX lưu các trọng số lớn bằng FP16 và chuyển về FP32 khi tính toán. Người truy cập tải khoảng 420 MB trọng số khi dùng lần đầu.
 
+Demo công khai trả về xác suất từ RoBERTa (tiêu đề), ViT (thumbnail) và model Final RoBERTa + ViT (MLP). Ba head dùng chung hai encoder.
+
 ```powershell
 python -m pip install onnx==1.24.0 onnxruntime==1.32.0
 python demo/browser/export.py demo/.runtime/static-space/assets/model

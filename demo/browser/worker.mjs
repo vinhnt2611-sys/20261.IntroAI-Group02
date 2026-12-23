@@ -103,13 +103,20 @@ async function predict({ title, image, videoId }) {
     const pixels = await thumbnailTensor(image, config);
     const text = (await (await session("title", "tiêu đề")).run(tokens)).features;
     const vision = (await (await session("thumbnail", "ảnh thu nhỏ")).run({ pixels })).features;
-    const head = await session("fusion", "kết hợp");
-    const { probability: scores } = await head.run({ text, image: vision });
-    const probability = scores.data[0];
-    if (!Number.isFinite(probability) || probability < 0 || probability > 1) {
+    const head = await session("heads", "phân loại");
+    const outputs = await head.run({ text, image: vision });
+    const probability = outputs.probability.data[0];
+    const robertaProbability = outputs.roberta_probability.data[0];
+    const vitProbability = outputs.vit_probability.data[0];
+    if ([probability, robertaProbability, vitProbability].some(
+        (score) => !Number.isFinite(score) || score < 0 || score > 1,
+    )) {
         throw new Error("Model trả về kết quả không hợp lệ. Hãy thử lại.");
     }
-    return { probability, is_clickbait: probability >= 0.5, seen_in_training: trainingIds.has(videoId) };
+    return {
+        probability, roberta_probability: robertaProbability, vit_probability: vitProbability,
+        is_clickbait: probability >= 0.5, seen_in_training: trainingIds.has(videoId),
+    };
 }
 
 globalThis.onmessage = async ({ data }) => {

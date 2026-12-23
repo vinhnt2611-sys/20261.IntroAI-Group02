@@ -67,7 +67,7 @@ async function videoThumbnail(id) {
 
 function scoreInWorker(input, progress) {
     if (!worker) {
-        worker = new Worker(new URL("./worker.mjs", import.meta.url), { type: "module" });
+        worker = new Worker(new URL("./worker.mjs?v=2", import.meta.url), { type: "module" });
     }
     const activeWorker = worker;
     return new Promise((resolve, reject) => {

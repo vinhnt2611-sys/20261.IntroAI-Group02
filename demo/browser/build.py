@@ -8,7 +8,7 @@ from urllib.request import urlopen
 
 DEMO = Path(__file__).resolve().parents[1]
 MODULES = ("browser.mjs", "worker.mjs")
-MODELS = ("title.onnx", "thumbnail.onnx", "fusion.onnx", "tokenizer.json", "tokenizer_config.json", "config.json")
+MODELS = ("title.onnx", "thumbnail.onnx", "heads.onnx", "tokenizer.json", "tokenizer_config.json", "config.json")
 RUNTIME = ("ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm")
 
 

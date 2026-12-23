@@ -9,6 +9,7 @@ const inputThumbnail = document.querySelector("#input-thumbnail");
 const imageName = document.querySelector("#image-name");
 const removeImage = document.querySelector("#remove-image");
 const result = document.querySelector("#result");
+const splitResults = document.querySelector("#split-results");
 const status = document.querySelector("#status");
 const error = document.querySelector("#error");
 const errorMessage = document.querySelector("#error-message");
@@ -123,15 +124,27 @@ function showResult(prediction, image) {
     channel.hidden = !prediction.channel;
 
     const probability = percent.format(prediction.probability);
-    const verdict = document.querySelector("#verdict");
-    verdict.textContent = prediction.is_clickbait ? "Clickbait" : "Không clickbait";
-    verdict.dataset.clickbait = String(prediction.is_clickbait);
+    const verdict = showVerdict(document.querySelector("#verdict"), prediction.is_clickbait);
     document.querySelector("#probability").textContent = probability;
     document.querySelector("#meter").value = prediction.probability;
+    const individualScores = { roberta: prediction.roberta_probability, vit: prediction.vit_probability };
+    splitResults.hidden = !Object.values(individualScores).every(Number.isFinite);
+    if (!splitResults.hidden) {
+        for (const [name, score] of Object.entries(individualScores)) {
+            document.querySelector(`#${name}-probability`).textContent = percent.format(score);
+            showVerdict(document.querySelector(`#${name}-verdict`), score >= 0.5);
+        }
+    }
     document.querySelector("#training-note").hidden = !prediction.seen_in_training;
     result.hidden = false;
     status.classList.add("sr-only");
-    status.textContent = `Kết quả: ${verdict.textContent}. Xác suất clickbait ${probability}.`;
+    status.textContent = `Kết quả Final: ${verdict}. Xác suất clickbait ${probability}.`;
+}
+
+function showVerdict(element, isClickbait) {
+    element.textContent = isClickbait ? "Clickbait" : "Không clickbait";
+    element.dataset.clickbait = String(isClickbait);
+    return element.textContent;
 }
 
 async function predict(event) {
@@ -156,7 +169,7 @@ async function predict(event) {
     status.textContent = "Đang phân tích tiêu đề và ảnh thu nhỏ…";
     try {
         if (inBrowser) {
-            const { predictInBrowser } = await import("./browser.mjs");
+            const { predictInBrowser } = await import("./browser.mjs?v=2");
             const prediction = await predictInBrowser(data, (message) => { status.textContent = message; });
             showResult(prediction, image);
             return;

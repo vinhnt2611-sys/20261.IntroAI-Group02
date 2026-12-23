@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Phân tích clickbait YouTube bằng tiêu đề và ảnh thu nhỏ với RoBERTa + ViT (MLP).">
     <title>Kiểm tra clickbait YouTube | IntroAI Group 02</title>
-    <link rel="stylesheet" href="./assets/styles.css?v=3">
-    <script src="./assets/app.js?v=5" defer></script>
+    <link rel="stylesheet" href="./assets/styles.css?v=4">
+    <script src="./assets/app.js?v=6" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -76,16 +76,30 @@
                     <img id="thumbnail" alt="Ảnh thu nhỏ của video">
                     <h3 id="result-title"></h3>
                     <p id="channel" class="help"></p>
+                    <h4 class="final-model">Final <span>RoBERTa + ViT (MLP)</span></h4>
                     <div class="score">
                         <div>
                             <span class="help">Xác suất clickbait</span>
                             <strong id="probability"></strong>
                         </div>
-                        <span id="verdict"></span>
+                        <span id="verdict" class="verdict"></span>
                     </div>
                     <meter id="meter" min="0" max="1" low="0.5" high="0.5" optimum="0"
                            aria-label="Xác suất clickbait"></meter>
-                    <p class="help">Model gán nhãn Clickbait từ ngưỡng 50%.</p>
+                    <section class="split-results" id="split-results" aria-labelledby="split-results-heading" hidden>
+                        <h4 id="split-results-heading">Dự đoán theo từng đầu vào</h4>
+                        <dl class="individual-models">
+                            <div>
+                                <dt>RoBERTa <span>Tiêu đề</span></dt>
+                                <dd><strong id="roberta-probability"></strong><span id="roberta-verdict" class="verdict"></span></dd>
+                            </div>
+                            <div>
+                                <dt>ViT <span>Ảnh thu nhỏ</span></dt>
+                                <dd><strong id="vit-probability"></strong><span id="vit-verdict" class="verdict"></span></dd>
+                            </div>
+                        </dl>
+                    </section>
+                    <p class="help">Các điểm là xác suất clickbait. Ngưỡng gán nhãn là 50%.</p>
                     <p id="training-note" class="message note" hidden>Video này có trong dữ liệu huấn luyện.</p>
                 </div>
             </section>
