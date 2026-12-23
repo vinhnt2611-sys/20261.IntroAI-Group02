@@ -36,3 +36,18 @@ docker run --rm -p 7860:7860 introai-clickbait
 ```
 
 Khi triển khai trên [Hugging Face Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker), dùng `demo/space/README.md` làm README ở gốc Space cùng `Dockerfile`, `.dockerignore`, mã demo, `src/` và `data/dataset.csv`. Docker tải checkpoint final đã ghim khi build. App nghe cổng 7860.
+
+## Bản chạy trong trình duyệt
+
+[Mở demo công khai](https://thanhvinh2611-introai-clickbait.static.hf.space/).
+
+Mã trong `demo/browser/` đóng gói cùng checkpoint cho [Hugging Face Static Spaces](https://huggingface.co/docs/hub/spaces-sdks-static). ONNX lưu các trọng số lớn bằng FP16 và chuyển về FP32 khi tính toán. Người truy cập tải khoảng 420 MB trọng số khi dùng lần đầu.
+
+```powershell
+python -m pip install onnx==1.24.0 onnxruntime==1.32.0
+python demo/browser/export.py demo/.runtime/static-space/assets/model
+npm.cmd pack onnxruntime-web@1.31.1 @huggingface/tokenizers@0.3.0 --pack-destination demo/.runtime --ignore-scripts
+python demo/browser/build.py demo/.runtime/static-space demo/.runtime
+```
+
+Đưa `README.md`, `index.html` và `assets/` trong thư mục đã build lên Space. Bản này xử lý ảnh người dùng dán ngay trong trình duyệt.

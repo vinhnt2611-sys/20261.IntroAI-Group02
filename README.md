@@ -57,6 +57,9 @@ so it can't be confused with the `xgboost` library and its saved runs still load
 The web app in [demo/](demo/README.md) runs the final RoBERTa + ViT (MLP) checkpoint.
 It accepts a YouTube video URL or a title and thumbnail.
 
+[Open the public browser demo](https://thanhvinh2611-introai-clickbait.static.hf.space/).
+It runs the checkpoint in the visitor's browser. The first run downloads about 420 MB of model weights.
+
 ## Setup
 
 ```powershell

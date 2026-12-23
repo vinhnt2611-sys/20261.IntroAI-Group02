@@ -14,6 +14,7 @@ const error = document.querySelector("#error");
 const errorMessage = document.querySelector("#error-message");
 const localDemo = document.querySelector("#local-demo");
 const thumbnail = document.querySelector("#thumbnail");
+const inBrowser = document.querySelector('meta[name="browser-model"]') !== null;
 const controls = document.querySelectorAll(".mode input, .actions button, #image, #remove-image");
 const percent = new Intl.NumberFormat("vi-VN", { style: "percent", maximumFractionDigits: 2 });
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -24,6 +25,10 @@ const usesLocalTunnel = [".gradio.live", ".lhr.life", ".trycloudflare.com"].some
 let manualImage;
 let manualPreviewUrl;
 let previewUrl;
+
+if (inBrowser) {
+    document.querySelector("#browser-model-note").hidden = false;
+}
 
 for (const mode of document.querySelectorAll(".mode input")) {
     mode.addEventListener("change", () => {
@@ -150,6 +155,12 @@ async function predict(event) {
     }
     status.textContent = "Đang phân tích tiêu đề và ảnh thu nhỏ…";
     try {
+        if (inBrowser) {
+            const { predictInBrowser } = await import("./browser.mjs");
+            const prediction = await predictInBrowser(data, (message) => { status.textContent = message; });
+            showResult(prediction, image);
+            return;
+        }
         const response = await fetch("/api/predict", { method: "POST", body: data });
         const prediction = await response.json().catch(() => null);
         if (!response.ok || typeof prediction?.probability !== "number") {
