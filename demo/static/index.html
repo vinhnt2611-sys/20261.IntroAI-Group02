@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Phân tích clickbait YouTube bằng tiêu đề và ảnh thu nhỏ với RoBERTa + ViT (MLP).">
+    <title>Kiểm tra clickbait YouTube | IntroAI Group 02</title>
+    <link rel="stylesheet" href="/assets/styles.css?v=3">
+    <script src="/assets/app.js?v=4" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="shell brand">
+            <svg aria-hidden="true" width="27" height="27" viewBox="0 0 32 32" fill="none">
+                <rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/>
+                <path d="m13 10 10 6-10 6z" fill="#fff"/>
+            </svg>
+            <span>IntroAI <span class="brand-group">/ Group 02</span></span>
+        </div>
+    </header>
+
+    <main class="shell">
+        <section class="intro">
+            <h1>Kiểm tra clickbait<br> trên YouTube</h1>
+            <p>Phân tích tiêu đề và ảnh thu nhỏ của video bằng RoBERTa + ViT (MLP).</p>
+        </section>
+
+        <div class="workspace">
+            <section class="panel inputs" aria-labelledby="inputs-heading">
+                <h2 id="inputs-heading">Video cần phân tích</h2>
+                <fieldset class="mode">
+                    <legend class="sr-only">Cách nhập video</legend>
+                    <label><input type="radio" name="mode" value="youtube" checked><span>Link YouTube</span></label>
+                    <label><input type="radio" name="mode" value="manual"><span>Nhập thủ công</span></label>
+                </fieldset>
+
+                <form id="youtube-form">
+                    <input type="hidden" name="mode" value="youtube">
+                    <label class="field-label" for="video-url">Đường dẫn video</label>
+                    <input id="video-url" name="url" type="text" inputmode="url" maxlength="2048"
+                           placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" spellcheck="false" required>
+                    <p class="help">Dùng link video công khai, Shorts hoặc youtu.be.</p>
+                    <div class="actions">
+                        <button class="primary" type="submit">Phân tích</button>
+                        <button class="example" type="button" id="sample">Dùng video mẫu</button>
+                    </div>
+                </form>
+
+                <form id="manual-form" hidden>
+                    <input type="hidden" name="mode" value="manual">
+                    <label class="field-label" for="video-title">Tiêu đề video</label>
+                    <textarea id="video-title" name="title" rows="2" maxlength="500"
+                              placeholder="Nhập tiêu đề video" required></textarea>
+                    <label class="field-label upload-label" for="image">Ảnh thu nhỏ</label>
+                    <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp"
+                           aria-describedby="image-help">
+                    <p class="help" id="image-help">Chọn tệp hoặc nhấn <kbd>Ctrl</kbd> + <kbd>V</kbd> (⌘ + V trên Mac) để dán ảnh. JPG, PNG hoặc WebP, tối đa 8 MB.</p>
+                    <div class="image-preview" id="image-preview" hidden>
+                        <img id="input-thumbnail" alt="Xem trước ảnh thu nhỏ">
+                        <p id="image-name" role="status"></p>
+                        <button class="example" type="button" id="remove-image">Bỏ ảnh</button>
+                    </div>
+                    <div class="actions"><button class="primary" type="submit">Phân tích</button></div>
+                </form>
+                <div id="error" class="message error" role="alert" hidden>
+                    <p id="error-message"></p>
+                    <a id="local-demo" href="http://127.0.0.1:7860/" hidden>Mở bản trên máy chạy demo</a>
+                </div>
+            </section>
+
+            <section class="panel result-panel" aria-labelledby="result-heading">
+                <h2 id="result-heading">Kết quả</h2>
+                <p id="status" class="message status" role="status">Kết quả sẽ hiện sau khi bạn chọn Phân tích.</p>
+                <div id="result" hidden>
+                    <img id="thumbnail" alt="Ảnh thu nhỏ của video">
+                    <h3 id="result-title"></h3>
+                    <p id="channel" class="help"></p>
+                    <div class="score">
+                        <div>
+                            <span class="help">Xác suất clickbait</span>
+                            <strong id="probability"></strong>
+                        </div>
+                        <span id="verdict"></span>
+                    </div>
+                    <meter id="meter" min="0" max="1" low="0.5" high="0.5" optimum="0"
+                           aria-label="Xác suất clickbait"></meter>
+                    <p class="help">Model gán nhãn Clickbait từ ngưỡng 50%.</p>
+                    <p id="training-note" class="message note" hidden>Video này có trong dữ liệu huấn luyện.</p>
+                </div>
+            </section>
+        </div>
+
+        <aside class="model-details" aria-label="Thông tin mô hình">
+            <div>
+                <strong>RoBERTa + ViT (MLP)</strong>
+                <span>Checkpoint final · 18.616 video huấn luyện</span>
+            </div>
+            <div>
+                <strong>0,846</strong>
+                <span>F1 trung bình · 5 fold tách theo kênh</span>
+            </div>
+            <a href="https://github.com/lkbminh/20261.IntroAI-Group02" target="_blank" rel="noopener">Mã nguồn trên GitHub</a>
+        </aside>
+    </main>
+</body>
+</html>

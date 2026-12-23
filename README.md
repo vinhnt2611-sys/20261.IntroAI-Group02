@@ -52,6 +52,11 @@ for the trained models, its `src/train.py` key and source file in `src/models/`:
 Two source files are exceptions: the SVMs share `svm.py`, and XGBoost is in `gradient_boosting.py`,
 so it can't be confused with the `xgboost` library and its saved runs still load.
 
+## Browser demo
+
+The web app in [demo/](demo/README.md) runs the final RoBERTa + ViT (MLP) checkpoint.
+It accepts a YouTube video URL or a title and thumbnail.
+
 ## Setup
 
 ```powershell

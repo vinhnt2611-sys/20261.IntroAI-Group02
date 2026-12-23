@@ -2,6 +2,10 @@
 !/.gitignore
 !/README.md
 !/requirements.txt
+!/Dockerfile
+!/.dockerignore
+!/demo/
+/demo/.runtime/
 
 !/data/
 /data/*

@@ -1,0 +1,10 @@
+*
+!demo/
+!demo/app.py
+!demo/requirements.txt
+!demo/static/
+!demo/static/**
+!src/
+!src/**/*.py
+!data/
+!data/dataset.csv
